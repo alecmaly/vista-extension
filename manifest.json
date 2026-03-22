@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Vista Auction % of MSRP",
+  "version": "2.1",
+  "description": "Shows bid as percentage of MSRP and current Amazon price on Vista auction pages",
+  "permissions": ["storage", "scripting", "tabs", "offscreen"],
+  "host_permissions": [
+    "*://*.amazon.com/*",
+    "*://*.amazon.co.uk/*",
+    "*://*.vistaauction.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.vistaauction.com/*", "*://vistaauction.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Vista Auction Settings"
+  }
+}

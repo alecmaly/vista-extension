@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    width: 280px;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    margin: 0;
+  }
+  h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #fff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+  }
+  .setting {
+    margin-bottom: 12px;
+  }
+  label {
+    display: block;
+    margin-bottom: 4px;
+    color: #aaa;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  input[type="number"] {
+    width: 60px;
+    padding: 4px 6px;
+    background: #2a2a3e;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+  }
+  input[type="checkbox"] {
+    accent-color: #4f2;
+  }
+  .hint {
+    font-size: 10px;
+    color: #777;
+    margin-top: 2px;
+  }
+  .status {
+    margin-top: 10px;
+    padding: 6px 8px;
+    background: #2a2a3e;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #888;
+  }
+  .saved {
+    color: #4f2;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .saved.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <h3>Vista Auction Settings</h3>
+
+  <div class="setting">
+    <label>Filter: Max % of Price</label>
+    <div class="row">
+      <input type="checkbox" id="filterEnabled">
+      <span>Only show items at or below</span>
+      <input type="number" id="maxPercent" min="1" max="100" value="50">
+      <span>%</span>
+    </div>
+    <div class="hint">Uses Amazon price when available, MSRP otherwise</div>
+  </div>
+
+  <div class="setting">
+    <label>Price Source Priority</label>
+    <div class="row">
+      <input type="checkbox" id="useAmazon" checked>
+      <span>Fetch current Amazon prices</span>
+    </div>
+    <div class="hint">Compares bid to live Amazon price instead of MSRP</div>
+  </div>
+
+  <span class="saved" id="saved">Saved!</span>
+
+  <div class="status" id="status">Loading stats...</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
